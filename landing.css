@@ -788,17 +788,110 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
 .js .chart.in .bars .trophy { opacity: 1; transform: none; transition: opacity .5s var(--ease) 1.05s, transform .5s var(--ease) 1.05s; }
 @media (max-width: 900px) { .bars .trophy { width: 24px; height: 24px; margin-bottom: 4px; } }
 
-/* Under the phone: where the plan lives, and how to get it on a phone. */
-.app-row { display: flex; align-items: center; gap: 14px; max-width: 470px; margin: 18px auto 0; padding: 14px 16px; border-radius: 18px; background: var(--r1); }
-.icu-logo { width: 44px; height: 44px; border-radius: 11px; flex: none; }
-.app-txt { display: grid; gap: 2px; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--t3); }
-.app-txt b { font: 600 14.5px/1.3 Barlow, sans-serif; color: var(--t1); }
-.app-links { margin-left: auto; display: grid; justify-items: center; gap: 6px; flex: none; }
-.store img { display: block; height: 40px; width: auto; }
-.app-links .web { font-size: 12.5px; color: var(--ink); text-decoration: none; }
-.app-links .web:hover { color: var(--t1); }
-@media (max-width: 520px) { .app-row { flex-wrap: wrap; } .app-links { margin-left: 0; width: 100%; grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; } }
-@media (max-width: 520px) {
-  .app-row { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 12px; flex-wrap: nowrap; }
-  .app-links { grid-column: 1 / -1; }
+/* Under the phone: one quiet line saying where the plan lives on a phone. */
+.app-row { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 470px; margin: 12px auto 0; padding: 6px 10px; }
+.icu-logo { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.app-txt { font: 500 13.5px/1.3 Barlow, sans-serif; color: var(--t2); white-space: nowrap; }
+.store { flex: none; display: flex; align-items: center; min-height: 40px; }
+.store img { display: block; height: 30px; width: auto; }
+.app-row .web { flex: none; display: flex; align-items: center; min-height: 40px; padding: 0 2px; font-size: 13px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.app-row .web:hover { color: var(--t1); }
+
+/* ---------- Phones and tablets: side by side where it reads well, tighter rhythm ---------- */
+@media (max-width: 900px) {
+  :root { --s4: 28px; --s5: 32px; --s6: 52px; }
+  .lead { font-size: 16px; margin-top: 12px; }
+  h2 { font-size: 32px; }
+
+  /* tap targets */
+  .home { min-height: 40px; }
+  .lang { min-height: 40px; }
+  .theme { width: 40px; height: 40px; }
+  .thumbs button { min-height: 40px; }
+  .pv-nav { width: 40px; height: 40px; }
+  .more-info summary { min-height: 40px; }
+  .foot a:not(.home) { line-height: 40px; }
+
+  /* selector: a smaller phone so the program list starts sooner */
+  .stage { --k: .42; padding: 6px 0 24px; }
+  .stage::after { bottom: 8px; }
+  .pick-t { margin-top: 16px; }
+
+  /* opening: the promise on the left, Xavier on the right */
+  .opening { display: grid; grid-template-columns: 55fr 45fr; gap: 16px; align-items: stretch; }
+  .opening .sec-head { text-align: left; margin: 0; display: flex; flex-direction: column; justify-content: center; }
+  .opening .sec-head .lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.45; }
+  .opening h2 { font-size: 29px; line-height: 1; }
+  html[lang=fr] .opening h2 { font-size: 25px; }
+  .opening .cta-row { margin-top: 18px; }
+  .opening .cta-row .btn { min-height: 48px; padding: 0 10px; font-size: 16px; letter-spacing: .04em; white-space: normal; text-align: center; line-height: 1.1; }
+  .open-media { display: block; min-height: 320px; }
+  .open-media img { height: 100%; aspect-ratio: auto; object-position: 32% 40%; border-radius: 18px; }
+
+  /* what you get: a two-column bento */
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bt { grid-column: span 1; padding: 18px 14px 0; gap: 14px; border-radius: 18px; }
+  .bt-wide { grid-column: 1 / -1; }
+  .bt h3 { font-size: 16.5px; line-height: 1.25; }
+  .bt-txt p { font-size: 13.5px; line-height: 1.4; margin-top: 4px; }
+  .bt-wide .bt-txt p { font-size: 14.5px; }
+  .mk-week { padding: 12px 0 14px; }
+  .mk-week .mk-range { margin-bottom: 6px; }
+  .mk-week .dc { height: 52px; }
+  .mk-week .next .sec { margin: 8px 14px 6px; }
+  .mk-log { zoom: .72; padding: 12px 12px 14px; }
+  .mk-log .sets { grid-template-columns: 1fr 1fr; }
+  .bt-watch { gap: 14px; }
+  .watch { zoom: .72; margin: auto auto 44px; }
+  .mk-food { padding: 16px 16px 18px; }
+  .mk-food p:nth-of-type(n+3) { display: none; }
+
+  /* how it works: a 2 x 2 grid of compact steps */
+  .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; margin: 0; padding: 0; }
+  .fl { padding: 8px 8px 16px; border-radius: 18px; }
+  .fl-vis { zoom: .64; height: 180px; border-radius: 20px; }
+  .fl h3 { font-size: 15.5px; line-height: 1.25; margin: 12px 6px 0; }
+  .fl p { font-size: 13.5px; line-height: 1.4; margin: 4px 6px 0; }
+  .brands { gap: 9px; margin: 10px 6px 0; }
+  .brands .brand { height: 13px; }
+  .brands .b-strava { width: 13px; }
+  .brands .b-garmin { height: 11px; }
+  .brands .b-whoop { height: 9px; }
+
+  /* story */
+  .bio { font-size: 16px; }
+  .story-head .lead { font-size: 15px; margin-top: 10px; }
+  .m-big { aspect-ratio: 1 / 1; }
+  .m-a, .m-b { aspect-ratio: 4 / 5; }
+  .mosaic figcaption { padding: 40px 14px 12px; font-size: 14.5px; }
+  .facts { gap: 24px 16px; }
+  .facts dt { font-size: 40px; }
+  .facts dd { font-size: 14px; }
+
+  /* progress */
+  .pg { gap: var(--s4); }
+  .chart { padding: 18px 14px 16px; }
+  .bars { --max: 160px; height: calc(var(--max) + 48px); margin-top: 16px; }
+  .ch-key { margin-top: 16px; font-size: 13px; }
+
+  /* who it's for: the photo beside the title, coaching below across */
+  .who { grid-template-columns: 40fr 60fr; gap: 16px var(--s3); align-items: center; }
+  .who-txt { display: contents; }
+  .who-img { aspect-ratio: 3 / 4; border-radius: 18px; }
+  .who h2 { font-size: 28px; }
+  .who .lead { font-size: 14.5px; line-height: 1.45; margin-top: 10px; }
+  .coach { grid-column: 1 / -1; margin-top: 0; padding: 20px 18px; border-radius: 18px; }
+  .coach p { margin: 6px 0 16px; font-size: 15px; }
+
+  /* faq */
+  .faq > h2 { margin-bottom: var(--s4); }
+  .faq-list { gap: 8px; }
+  .faq-list summary { padding: 14px 18px; font-size: 16px; min-height: 48px; }
+  .faq-list details p { padding: 0 18px 16px; font-size: 15px; }
+  .faq-end p { font-size: 16px; margin-bottom: 14px; }
+  .faq-end .btn { width: 100%; }
+
+  .foot { padding: 48px 0 28px; }
+  .f-base { margin-top: 32px; }
 }
+@media (max-width: 420px) { .app-row .web { display: none; } }
