@@ -630,3 +630,30 @@ html.lead-open { overflow: hidden; }
 .o-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .best { font: 700 11.5px/1 Barlow, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--btn); padding: 5px 8px; border-radius: 6px; }
 .off-a { color: var(--ink); font-weight: 600; }
+
+/* Plans, Linear style: two tiles side by side; the chosen one lifts, a tick in the corner.
+   o-main and o-price become transparent so their pieces stack in one column:
+   name (and tag), crossed price, price, billing, CAD. */
+.pay { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pay .opt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 20px 18px 18px; border-radius: 20px; background: var(--r1); }
+.pay .opt:hover { background: var(--r1h); }
+.pay .opt:has(input:checked) { background: var(--card); box-shadow: 0 1px 2px rgba(var(--sh),.06), 0 18px 40px -18px rgba(var(--sh),.38); }
+.pay .o-main, .pay .o-price { display: contents; }
+.pay .opt input { position: absolute; top: 16px; right: 16px; width: 22px; height: 22px; box-shadow: inset 0 0 0 1.5px var(--ring); background: transparent; }
+.pay .opt input:checked { background: var(--tick) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.5L11 4.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: none; }
+.pay .o-name { order: 1; padding-right: 30px; font-size: 18px; margin-bottom: 0; }
+.pay .was { order: 2; margin-top: 12px; }
+.pay .now { order: 3; margin-top: 6px; font-size: 46px; }
+.pay .o-main > span:not(.cad) { order: 4; margin-top: 12px; font-size: 14px; color: var(--t2); }
+.pay .cad { order: 5; margin-top: 2px; font-size: 12.5px; color: var(--t3); }
+@media (max-width: 900px) {
+  .pay { gap: 10px; }
+  .pay .opt { padding: 16px 14px 14px; border-radius: 18px; }
+  .pay .opt input { top: 14px; right: 12px; }
+  .pay .o-name { font-size: 17px; padding-right: 28px; }
+  .pay .now { font-size: 40px; }
+}
+/* the tag gets its own line in both tiles (empty in Monthly) so the prices line up */
+.pay .o-name { display: grid; grid-template-rows: auto 24px; row-gap: 8px; justify-items: start; }
+.pay .best { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; }
+html[data-theme="dark"] .pay .opt input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.5L11 4.4' fill='none' stroke='%230B0D12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
