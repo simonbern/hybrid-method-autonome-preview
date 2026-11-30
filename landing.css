@@ -895,3 +895,9 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
   .f-base { margin-top: 32px; }
 }
 @media (max-width: 420px) { .app-row .web { display: none; } }
+/* Gallery arrows: just a bigger grey chevron, no circle behind it. */
+.pv-nav { background: transparent !important; box-shadow: none !important; color: var(--t3); width: 48px; height: 48px; }
+.pv-nav svg { width: 34px; height: 34px; }
+.pv-nav svg path { stroke-width: 2.4; }
+.pv-nav:hover { color: var(--t1); transform: scale(1.08); }
+@media (max-width: 900px) { .pv-nav { width: 44px; height: 44px; } .pv-nav svg { width: 30px; height: 30px; } }
