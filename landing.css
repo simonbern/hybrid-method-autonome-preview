@@ -916,3 +916,7 @@ html[data-theme="dark"] .thumbs button[aria-selected="true"] { background: #262B
   .opening h2 { font-size: clamp(40px, 4vw, 60px); }
   .open-media img { aspect-ratio: 4 / 5; object-position: 32% 30%; }
 }
+/* Brand marks in their own colours: Strava orange; Garmin and WHOOP black, white on dark (their reverse versions). */
+.brands .b-strava { color: #FC4C02; }
+.brands .b-garmin, .brands .b-whoop { color: #000; }
+html[data-theme="dark"] .brands .b-garmin, html[data-theme="dark"] .brands .b-whoop { color: #fff; }
