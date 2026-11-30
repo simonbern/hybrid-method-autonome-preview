@@ -1,8 +1,8 @@
 (() => {
   const table = JSON.parse(document.getElementById("i18n").textContent);
   // Storage throws when blocked (private mode, blocked site data): never let it stop the page.
-  const get = () => { try { return localStorage.getItem("lang"); } catch (e) { return null; } };
-  const set = (l) => { try { localStorage.setItem("lang", l); } catch (e) {} };
+  const get = () => { try { return localStorage.getItem("hm_lang"); } catch (e) { return null; } };
+  const set = (l) => { try { localStorage.setItem("hm_lang", l); } catch (e) {} };
   const stored = get();
   // The offer is English first: French only when the visitor switched to it.
   const initial = ["fr", "en"].includes(stored) ? stored : "en";
