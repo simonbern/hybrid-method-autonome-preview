@@ -529,3 +529,5 @@ html.lead-open { overflow: hidden; }
 }
 @keyframes lead-sheet { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .lead-card, .lead-back { animation: none; } }
+/* HYBRID is the signature program: its name carries the brand blue. */
+.prow[data-program="hybrid"] .pname { color: #1F63E0; }
