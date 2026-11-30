@@ -657,21 +657,3 @@ html.lead-open { overflow: hidden; }
 .pay .o-name { display: grid; grid-template-rows: auto 24px; row-gap: 8px; justify-items: start; }
 .pay .best { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; }
 html[data-theme="dark"] .pay .opt input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.5L11 4.4' fill='none' stroke='%230B0D12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-
-/* The phone turns a full circle between screens (landing.js go()). */
-.stage { perspective: 1800px; }
-.spin { position: relative; transform-style: preserve-3d; }
-.spin .iphone { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.spin.turn-next { animation: turn-next .8s cubic-bezier(.45, .05, .25, 1); }
-.spin.turn-prev { animation: turn-prev .8s cubic-bezier(.45, .05, .25, 1); }
-@keyframes turn-next { from { transform: rotateY(0); } to { transform: rotateY(-360deg); } }
-@keyframes turn-prev { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
-.iphone-back { position: absolute; inset: 0; border-radius: calc(55px * var(--k) + 10px); transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: linear-gradient(160deg, #4a4c51 0%, #2f3034 35%, #3a3b3f 70%, #26272a 100%);
-  box-shadow: inset 0 0 0 3.5px #7d8086, inset 0 0 0 4.5px rgba(0,0,0,.5), inset 0 1px 30px rgba(255,255,255,.06); }
-.iphone-back .cam { position: absolute; top: 4.5%; left: 7%; width: 40%; aspect-ratio: 1; border-radius: 26%; background: linear-gradient(150deg, #3c3d41, #2a2b2e); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.4); }
-.iphone-back .cam i { position: absolute; width: 38%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #34445c 0 18%, #0b0d12 30% 62%, #4b4d52 64% 72%, #1c1d20 74%); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.iphone-back .cam i:nth-child(1) { top: 9%; left: 9%; }
-.iphone-back .cam i:nth-child(2) { bottom: 9%; left: 9%; }
-.iphone-back .cam i:nth-child(3) { top: 31%; right: 9%; }
-@media (prefers-reduced-motion: reduce) { .spin.turn-next, .spin.turn-prev { animation: none; } }

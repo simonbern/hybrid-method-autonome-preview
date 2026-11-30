@@ -132,22 +132,9 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     }
     if (focus) t.focus();
   }
-  // The phone turns a full circle in the direction of travel; the screen changes
-  // while its back faces us (halfway), so it comes round showing the new one.
-  const spin = document.querySelector(".spin");
-  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let swap = null;
-  function go(t, dir, focus) {
-    if (swap) { clearTimeout(swap); swap = null; spin.className = "spin"; } // a new switch cuts the old one short
-    if (still() || !dir) { show(t, focus); return; }
-    spin.className = "spin " + (dir > 0 ? "turn-next" : "turn-prev");
-    if (focus) t.focus();
-    swap = setTimeout(() => { swap = null; show(t); }, 400); // the halfway point of the 800 ms turn
-  }
-  spin.addEventListener("animationend", () => { spin.className = "spin"; });
-  const current = () => tabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
   const step = (d) => {
-    go(tabs[(current() + d + tabs.length) % tabs.length], d);
+    const i = tabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+    show(tabs[(i + d + tabs.length) % tabs.length]);
   };
   document.querySelector(".pv-nav.prev").addEventListener("click", () => step(-1));
   document.querySelector(".pv-nav.next").addEventListener("click", () => step(1));
@@ -162,12 +149,12 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     x0 = null;
   }, { passive: true });
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => { const c = current(); go(t, Math.sign(i - c)); });
+    t.addEventListener("click", () => show(t));
     t.addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); go(tabs[(i + step + tabs.length) % tabs.length], step, true); }
-      if (e.key === "Home") { e.preventDefault(); go(tabs[0], -1, true); }
-      if (e.key === "End") { e.preventDefault(); go(tabs[tabs.length - 1], 1, true); }
+      if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); show(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); show(tabs[tabs.length - 1], true); }
     });
   });
 })();
