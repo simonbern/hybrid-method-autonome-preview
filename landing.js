@@ -57,10 +57,8 @@ for (const path of document.querySelectorAll(".chart .draw")) {
 // Selector: one program, one payment option, one buy link. The program rides along as ?program=<id>.
 (() => {
   const rows = [...document.querySelectorAll(".prow")];
-  const infos = [...document.querySelectorAll(".pinfo-item")];
   const radios = [...document.querySelectorAll("input[name=pay]")];
   const buy = document.getElementById("buy");
-  const chosen = document.querySelector(".chosen");
   let program = null;
   function withProgram(href, id) {
     if (!id) return href;
@@ -81,10 +79,6 @@ for (const path of document.querySelectorAll(".chart .draw")) {
       x.setAttribute("aria-checked", String(x === row));
       x.tabIndex = x === row ? 0 : -1;
     }
-    for (const i of infos) i.hidden = i.dataset.for !== id;
-    chosen.querySelector(".none").hidden = true;
-    chosen.querySelector(".some").hidden = false;
-    document.getElementById("chosen-name").textContent = row.querySelector(".pname").textContent;
     sync();
   }
   rows.forEach((row, i) => {

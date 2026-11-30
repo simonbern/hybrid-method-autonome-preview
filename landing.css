@@ -459,5 +459,15 @@ details[open] > summary::after { transform: rotate(45deg); }
 .pinfo-item p + p { margin-top: 6px; }
 .pinfo-item b { color: var(--t1); font-weight: 600; }
 @media (max-width: 900px) { .prow { padding: 14px 14px 14px 12px; gap: 14px; } .pico { width: 34px; height: 34px; } }
-html[lang="fr"] .pinfo-item b::after { content: "\00a0:"; }
-html[lang="en"] .pinfo-item b::after { content: ":"; }
+html[lang="fr"] .pm b::after { content: "\00a0:"; }
+html[lang="en"] .pm b::after { content: ":"; }
+
+/* The chosen row opens to say who it is for, inside its own card. */
+.pmore { display: none; }
+.prow[aria-checked="true"] .pmore { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--t2); }
+.pm b { color: var(--t1); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .prow[aria-checked="true"] .pmore { animation: pmore-in .3s var(--ease); } }
+@keyframes pmore-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.prow { align-items: flex-start; }
+.prow .pico, .prow .ptick { margin-top: 2px; }
+#buy { margin-top: 20px; }
