@@ -787,3 +787,18 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
 .js .chart .bars .trophy { opacity: 0; transform: translateY(6px) scale(.9); }
 .js .chart.in .bars .trophy { opacity: 1; transform: none; transition: opacity .5s var(--ease) 1.05s, transform .5s var(--ease) 1.05s; }
 @media (max-width: 900px) { .bars .trophy { width: 24px; height: 24px; margin-bottom: 4px; } }
+
+/* Under the phone: where the plan lives, and how to get it on a phone. */
+.app-row { display: flex; align-items: center; gap: 14px; max-width: 470px; margin: 18px auto 0; padding: 14px 16px; border-radius: 18px; background: var(--r1); }
+.icu-logo { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.app-txt { display: grid; gap: 2px; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--t3); }
+.app-txt b { font: 600 14.5px/1.3 Barlow, sans-serif; color: var(--t1); }
+.app-links { margin-left: auto; display: grid; justify-items: center; gap: 6px; flex: none; }
+.store img { display: block; height: 40px; width: auto; }
+.app-links .web { font-size: 12.5px; color: var(--ink); text-decoration: none; }
+.app-links .web:hover { color: var(--t1); }
+@media (max-width: 520px) { .app-row { flex-wrap: wrap; } .app-links { margin-left: 0; width: 100%; grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; } }
+@media (max-width: 520px) {
+  .app-row { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; row-gap: 12px; flex-wrap: nowrap; }
+  .app-links { grid-column: 1 / -1; }
+}
