@@ -111,6 +111,22 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     }
     if (focus) t.focus();
   }
+  const step = (d) => {
+    const i = tabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+    show(tabs[(i + d + tabs.length) % tabs.length]);
+  };
+  document.querySelector(".pv-nav.prev").addEventListener("click", () => step(-1));
+  document.querySelector(".pv-nav.next").addEventListener("click", () => step(1));
+  // a horizontal swipe on the phone moves between screens; a vertical one still scrolls
+  const stage = document.querySelector(".stage");
+  let x0 = null, y0 = null;
+  stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, { passive: true });
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => show(t));
     t.addEventListener("keydown", (e) => {

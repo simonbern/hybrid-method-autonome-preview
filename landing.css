@@ -462,12 +462,21 @@ details[open] > summary::after { transform: rotate(45deg); }
 html[lang="fr"] .pm b::after { content: "\00a0:"; }
 html[lang="en"] .pm b::after { content: ":"; }
 
-/* The chosen row opens to say who it is for, inside its own card. */
-.pmore { display: none; }
-.prow[aria-checked="true"] .pmore { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--t2); }
+/* The chosen row opens to say who it is for, inside its own card: the height
+   grows from 0 (grid rows 0fr to 1fr), so the card opens instead of jumping. */
+.pmore { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; transition: grid-template-rows .38s var(--ease), opacity .3s var(--ease), margin-top .38s var(--ease); }
+.pmi { min-height: 0; overflow: hidden; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; color: var(--t2); }
+.prow[aria-checked="true"] .pmore { grid-template-rows: 1fr; opacity: 1; margin-top: 12px; }
 .pm b { color: var(--t1); font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) { .prow[aria-checked="true"] .pmore { animation: pmore-in .3s var(--ease); } }
-@keyframes pmore-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pmore { transition: none; } }
 .prow { align-items: flex-start; }
 .prow .pico, .prow .ptick { margin-top: 2px; }
 #buy { margin-top: 20px; }
+
+/* Gallery arrows: two thin chevrons beside the phone say there is more to see. */
+.pv-nav { position: absolute; top: 46%; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--t1); cursor: pointer; box-shadow: 0 1px 2px rgba(20,27,45,.08), 0 6px 18px -8px rgba(20,27,45,.3); transition: transform .2s var(--ease), background-color .2s var(--ease); }
+.pv-nav:hover { transform: scale(1.06); background: #fff; }
+.pv-nav:active { transform: scale(.96); }
+.pv-nav.prev { left: 4%; } .pv-nav.next { right: 4%; }
+.pv-nav:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .pv-nav { width: 38px; height: 38px; top: 44%; } .pv-nav.prev { left: 0; } .pv-nav.next { right: 0; } }
