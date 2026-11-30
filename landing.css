@@ -98,8 +98,11 @@ html[lang=fr] .shop h1 .h1-sub { order: -1; margin: 0 0 14px; }
 
 /* Gallery: an iPhone drawn in CSS on a pale surface. The screens are laid out at the phone's own
    393 x 852 points and scaled by --k, so the app keeps its real proportions at every size. */
-.stage { --k: .7; background: linear-gradient(160deg, #EEF3FC 0%, #E6EDF8 100%); border-radius: var(--rad-l); height: 680px; display: grid; place-items: center; padding: 24px; overflow: hidden; }
-.iphone { position: relative; padding: 3.5px; border-radius: calc(55px * var(--k) + 10px); background: linear-gradient(140deg, #9ea1a7 0%, #55575c 9%, #2e2f33 30%, #3b3c40 62%, #26272a 88%, #8f9298 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 1px 2px rgba(0,0,0,.45), 0 1px 2px rgba(22,32,58,.2), 0 28px 46px -22px rgba(22,32,58,.55), 0 70px 90px -50px rgba(22,32,58,.5); }
+.stage { --k: .76; position: relative; height: 730px; display: grid; place-items: center; padding: 0 0 36px; }
+/* The phone stands on the page itself: a soft contact shadow, no box behind it. */
+.stage::after { content: ""; position: absolute; left: 50%; bottom: 14px; width: min(62%, 300px); height: 30px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(22,32,58,.30), rgba(22,32,58,0)); filter: blur(4px); pointer-events: none; }
+.stage > * { position: relative; z-index: 1; }
+.iphone { position: relative; padding: 3.5px; border-radius: calc(55px * var(--k) + 10px); background: linear-gradient(140deg, #9ea1a7 0%, #55575c 9%, #2e2f33 30%, #3b3c40 62%, #26272a 88%, #8f9298 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 1px 2px rgba(0,0,0,.45), 0 1px 2px rgba(22,32,58,.18), 0 22px 40px -24px rgba(22,32,58,.42); }
 .iphone .hw { position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #2a2b2e, #8a8d92 55%, #4a4c50); }
 .iphone .hw.l { left: -2.5px; } .iphone .hw.r { right: -2.5px; background: linear-gradient(270deg, #2a2b2e, #8a8d92 55%, #4a4c50); }
 .hw.act { top: 17%; height: 5%; } .hw.vu { top: 25%; height: 9%; } .hw.vd { top: 36%; height: 9%; } .hw.pw { top: 29%; height: 13%; }
@@ -219,11 +222,11 @@ html[lang=fr] .shop h1 .h1-sub { order: -1; margin: 0 0 14px; }
 .sets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
 .set { background: #2c2c2e; border-radius: 7px; padding: 6px 8px 18px; font-size: 13px; color: #98989f; }
 .log { display: block; font-size: 14px; color: #98989f; }
-.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
-.thumbs button { font: 600 14px/1.2 Barlow, sans-serif; color: var(--t3); background: transparent; border: 0; border-radius: var(--rad); padding: 11px 6px; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 470px; margin: 10px auto 0; padding: 4px; background: #F1F3F7; border-radius: 12px; }
+.thumbs button { font: 500 14px/1.2 Barlow, sans-serif; color: var(--t3); background: transparent; border: 0; border-radius: 9px; padding: 9px 6px; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
 .thumbs button:hover { color: var(--t1); }
-.thumbs button[aria-selected="true"] { background: var(--r1); color: var(--t1); }
-.pv-note { color: var(--t3); font-size: 13px; margin-top: 10px; text-align: center; }
+.thumbs button[aria-selected="true"] { background: #fff; color: var(--t1); box-shadow: 0 1px 2px rgba(22,32,58,.10), 0 2px 8px -2px rgba(22,32,58,.10); }
+.pv-note { color: var(--t3); font-size: 12.5px; margin: 12px auto 0; max-width: 470px; text-align: center; }
 
 /* Program cards: tap to choose and flip; the back says who it is for */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -392,8 +395,8 @@ details[open] > summary::after { transform: rotate(45deg); }
   html[lang=fr] .shop h1 .h1-sub { margin-bottom: 10px; }
   .shop-lead { font-size: 15px; line-height: 1.45; margin-top: 8px; }
   /* the phone is cropped by the stage's bottom edge: the top of each screen is what matters */
-  .stage { --k: .62; height: 350px; padding: 22px 0 0; align-items: start; }
-  .thumbs { margin-top: 8px; gap: 4px; }
+  .stage { --k: .5; height: auto; padding: 14px 0 32px; }
+  .thumbs { margin-top: 6px; gap: 0; }
   .thumbs button { font-size: 13px; padding: 10px 2px; }
   .pv-note { font-size: 12px; margin-top: 6px; }
   .pick-t { margin-top: 22px; }
