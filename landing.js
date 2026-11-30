@@ -6,7 +6,7 @@
   const stored = get();
   // The offer is English first: French only when the visitor switched to it.
   const initial = ["fr", "en"].includes(stored) ? stored : "en";
-  const ATTRS = ["alt", "content", "aria-label"]; // data-i18n-<attr>="key" sets that attribute
+  const ATTRS = ["alt", "content", "aria-label", "placeholder"]; // data-i18n-<attr>="key" sets that attribute
   function apply(lang) {
     const t = table[lang];
     document.documentElement.lang = lang;
@@ -166,4 +166,124 @@ for (const path of document.querySelectorAll(".chart .draw")) {
   addEventListener("resize", fit);
   document.fonts.ready.then(fit);
   fit();
+})();
+
+// Free-week popup: after 60 s, or on desktop exit intent after 8 s, once per visitor,
+// never for someone who clicked a checkout link. The success view only after a 2xx.
+(() => {
+  const OPEN_AFTER = 60000, EXIT_AFTER = 8000, SEEN = "lead_seen", BUYER = "lead_buyer";
+  const table = JSON.parse(document.getElementById("i18n").textContent);
+  const root = document.getElementById("lead");
+  const card = root.querySelector(".lead-card");
+  const form = document.getElementById("lead-form");
+  const email = document.getElementById("lead-email");
+  const err = document.getElementById("lead-err");
+  const btn = form.querySelector(".lead-btn");
+  const label = btn.querySelector("span");
+  const pdf = document.getElementById("lead-pdf");
+  const nav = document.getElementById("nav");
+  const start = Date.now();
+  const flags = {}; // this visit, for when storage is blocked
+  const get = (k) => { try { return flags[k] || localStorage.getItem(k); } catch (e) { return flags[k]; } };
+  const set = (k) => { flags[k] = "1"; try { localStorage.setItem(k, "1"); } catch (e) {} };
+  const lang = () => (document.documentElement.lang === "fr" ? "fr" : "en");
+  let opener = null;
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest('#buy, a[href*="whop.com"]')) set(BUYER);
+  }, true);
+
+  function canOpen() {
+    return root.hidden && !get(SEEN) && !get(BUYER) && !nav.classList.contains("open");
+  }
+  function open() {
+    if (!canOpen()) return false;
+    set(SEEN);
+    opener = document.activeElement;
+    root.hidden = false;
+    document.documentElement.classList.add("lead-open");
+    // A phone keyboard would cover the sheet: focus the dialog there, the field on desktop.
+    (matchMedia("(pointer: coarse)").matches ? card : email).focus();
+    return true;
+  }
+  function close() {
+    if (root.hidden) return;
+    root.hidden = true;
+    document.documentElement.classList.remove("lead-open");
+    if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true });
+  }
+  // Timer: if a menu is open when it fires, try again shortly.
+  const tick = () => { if (!open() && !get(SEEN) && !get(BUYER)) setTimeout(tick, 5000); };
+  setTimeout(tick, OPEN_AFTER);
+  // Exit intent: the mouse leaves through the top edge (desktop pointers only).
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("mouseout", (e) => {
+      if (!e.relatedTarget && e.clientY <= 0 && Date.now() - start >= EXIT_AFTER) open();
+    });
+  }
+
+  root.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    const items = [...card.querySelectorAll("button, a[href], input:not([tabindex='-1'])")]
+      .filter((x) => x.getClientRects().length && !x.disabled);
+    const first = items[0], last = items[items.length - 1];
+    if (document.activeElement === card) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  function say(key) {
+    err.dataset.i18n = key; // a language switch re-translates it with the rest
+    err.textContent = table[lang()][key];
+  }
+  const pdfHref = () => `free-week-${lang()}.pdf`;
+  document.getElementById("lang-toggle").addEventListener("click", () => pdf.setAttribute("href", pdfHref()));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const value = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) || value.length > 254) {
+      email.setAttribute("aria-invalid", "true");
+      say("lead_err_email");
+      email.focus();
+      return;
+    }
+    email.removeAttribute("aria-invalid");
+    err.removeAttribute("data-i18n"); err.textContent = "";
+    const chosen = document.querySelector('.prow[aria-checked="true"]');
+    const body = {
+      email: value, lang: lang(), program: chosen ? chosen.dataset.program : null,
+      consent: form.elements.consent.checked, source: "popup", website: form.elements.website.value,
+    };
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    btn.disabled = true;
+    const busy = (key) => { label.dataset.i18n = key; label.textContent = table[lang()][key]; };
+    busy("lead_sending");
+    let ok = false;
+    try {
+      const res = await fetch("/leads", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body), signal: ctrl.signal, credentials: "same-origin",
+      });
+      ok = res.ok;
+    } catch (x) { ok = false; }
+    clearTimeout(timer);
+    btn.disabled = false;
+    busy("lead_btn");
+    if (!ok) { say("lead_err_send"); return; }
+    document.getElementById("lead-ask").hidden = true;
+    document.getElementById("lead-done").hidden = false;
+    pdf.setAttribute("href", pdfHref());
+    document.getElementById("lead-done-h").focus();
+    const a = document.createElement("a"); // start the download straight away
+    a.href = pdfHref(); a.download = ""; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  document.getElementById("lead-go").addEventListener("click", () => {
+    close();
+    document.getElementById("choose").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
 })();
