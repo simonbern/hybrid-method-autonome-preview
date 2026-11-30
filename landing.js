@@ -25,6 +25,26 @@
   document.getElementById("lang-toggle").addEventListener("click", () =>
     apply(document.documentElement.lang === "fr" ? "en" : "fr"));
   apply(initial);
+
+  // Theme: the inline script in <head> already set data-theme before paint (stored choice, else the OS).
+  // The button flips it and remembers it; with no stored choice the page follows an OS change.
+  const html = document.documentElement, btn = document.getElementById("theme-toggle");
+  const os = matchMedia("(prefers-color-scheme: dark)");
+  const savedTheme = () => { try { return localStorage.getItem("hm_theme"); } catch (e) { return null; } };
+  function theme(t) {
+    html.dataset.theme = t;
+    // the label names what a press does; data-i18n-aria-label lets a language switch re-translate it
+    const key = t === "dark" ? "theme_light" : "theme_dark";
+    btn.dataset.i18nAriaLabel = key;
+    btn.setAttribute("aria-label", table[html.lang === "fr" ? "fr" : "en"][key]);
+  }
+  btn.addEventListener("click", () => {
+    const t = html.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("hm_theme", t); } catch (e) {}
+    theme(t);
+  });
+  os.addEventListener("change", (e) => { if (!["dark", "light"].includes(savedTheme())) theme(e.matches ? "dark" : "light"); });
+  theme(html.dataset.theme === "dark" ? "dark" : "light");
 })();
 
 // Reveal on scroll, strictly in DOM order: when an item enters view, every

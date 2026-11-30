@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing.css">
+<script>try{var t=localStorage.getItem("hm_theme")}catch(e){}document.documentElement.dataset.theme=t=="dark"||t=="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="hm" viewBox="76 76 1102 1102"><circle cx="627" cy="627" r="519" fill="none" stroke="#3478F6" stroke-width="32"/><path fill="#3478F6" d="M427 264h116v142h174V264h114v354H717V491H543v127H427z"/><path fill="#1A2236" d="M426 650h122l79 179 80-179h123v338h-99V808l-79 180h-49l-77-180v180H426z"/></symbol>
+  <symbol id="hm" viewBox="76 76 1102 1102"><circle cx="627" cy="627" r="519" fill="none" stroke="#3478F6" stroke-width="32"/><path fill="#3478F6" d="M427 264h116v142h174V264h114v354H717V491H543v127H427z"/><path fill="#1A2236" style="fill:var(--logo-m,#1A2236)" d="M426 650h122l79 179 80-179h123v338h-99V808l-79 180h-49l-77-180v180H426z"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
@@ -25,6 +26,7 @@
   </nav>
   <div class="nav-end">
     <button class="lang" id="lang-toggle" type="button" aria-label="Passer en anglais" data-i18n-aria-label="toggle_label">EN</button>
+    <button class="lang theme" id="theme-toggle" type="button" aria-label="Mode sombre" data-i18n-aria-label="theme_dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="btn nav-cta" href="#choose" data-i18n="nav_cta">Essai gratuit</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menu_label"><span></span></button>
   </div>
@@ -530,6 +532,8 @@
     "page_title": "Le système Hybrid Method",
     "page_desc": "Ton plan d’entraînement, construit chaque semaine à partir de tes vraies données.",
     "toggle_label": "Passer en anglais",
+    "theme_dark": "Mode sombre",
+    "theme_light": "Mode clair",
     "pg_title": "Un peu plus loin chaque semaine",
     "pg_lead": "Ton plan monte par blocs de quatre semaines. La quatrième est plus légère, pour que ton corps absorbe le travail.",
     "chart_title": "Charge d’entraînement sur 12 semaines",
@@ -800,6 +804,8 @@
     "page_title": "Hybrid Method System",
     "page_desc": "Your training plan, built every week from your real data.",
     "toggle_label": "Switch to French",
+    "theme_dark": "Dark mode",
+    "theme_light": "Light mode",
     "pg_title": "A little further every week",
     "pg_lead": "Your plan builds in blocks of four weeks. The fourth is lighter, so your body can absorb the work.",
     "chart_title": "Training load over 12 weeks",
