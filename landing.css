@@ -901,3 +901,5 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
 .pv-nav svg path { stroke-width: 2.4; }
 .pv-nav:hover { color: var(--t1); transform: scale(1.08); }
 @media (max-width: 900px) { .pv-nav { width: 44px; height: 44px; } .pv-nav svg { width: 30px; height: 30px; } }
+/* The phone is a still picture: its screens don't scroll (swipes still change screens). */
+.screen, .app .view { overflow: hidden; }
