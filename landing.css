@@ -903,3 +903,16 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
 @media (max-width: 900px) { .pv-nav { width: 44px; height: 44px; } .pv-nav svg { width: 30px; height: 30px; } }
 /* The phone is a still picture: its screens don't scroll (swipes still change screens). */
 .screen, .app .view { overflow: hidden; }
+/* Tabs under the phone: plain text, only the chosen one sits in a soft pill (no grey track). */
+.thumbs { background: transparent; padding: 0; gap: 4px; }
+.thumbs button { color: var(--t3); font-weight: 500; }
+.thumbs button[aria-selected="true"] { background: var(--r1); color: var(--t1); font-weight: 600; box-shadow: none; }
+html[data-theme="dark"] .thumbs button[aria-selected="true"] { background: #262B37; color: #fff; }
+/* Opening on desktop: text beside the photo, not above it. */
+@media (min-width: 901px) {
+  .opening { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
+  .opening .sec-head.center { text-align: left; margin: 0; }
+  .opening .sec-head.center .lead { margin-inline: 0; }
+  .opening h2 { font-size: clamp(40px, 4vw, 60px); }
+  .open-media img { aspect-ratio: 4 / 5; object-position: 32% 30%; }
+}
