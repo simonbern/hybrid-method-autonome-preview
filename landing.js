@@ -69,11 +69,6 @@
   items.forEach((el) => io.observe(el));
 })();
 
-// Progression chart: give the line its length so CSS can draw it in when the figure reveals.
-for (const path of document.querySelectorAll(".chart .draw")) {
-  path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
-}
-
 // Selector: one program, one payment option, one buy link. The program rides along as ?program=<id>.
 (() => {
   const rows = [...document.querySelectorAll(".prow")];
