@@ -4,7 +4,8 @@
   const get = () => { try { return localStorage.getItem("lang"); } catch (e) { return null; } };
   const set = (l) => { try { localStorage.setItem("lang", l); } catch (e) {} };
   const stored = get();
-  const initial = ["fr", "en"].includes(stored) ? stored : (navigator.language.startsWith("fr") ? "fr" : "en");
+  // The offer is English first: French only when the visitor switched to it.
+  const initial = ["fr", "en"].includes(stored) ? stored : "en";
   const ATTRS = ["alt", "content", "aria-label"]; // data-i18n-<attr>="key" sets that attribute
   function apply(lang) {
     const t = table[lang];
@@ -55,7 +56,8 @@ for (const path of document.querySelectorAll(".chart .draw")) {
 
 // Selector: one program, one payment option, one buy link. The program rides along as ?program=<id>.
 (() => {
-  const cards = [...document.querySelectorAll("[data-program]")];
+  const rows = [...document.querySelectorAll(".prow")];
+  const infos = [...document.querySelectorAll(".pinfo-item")];
   const radios = [...document.querySelectorAll("input[name=pay]")];
   const buy = document.getElementById("buy");
   const chosen = document.querySelector(".chosen");
@@ -71,42 +73,32 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     buy.dataset.plan = r.value;
     buy.setAttribute("href", withProgram(r.dataset.href, program));
   }
-  // the face you can't see is inert: no focus, no clicks, nothing read out
-  function face(card, flipped) {
-    card.classList.toggle("flipped", flipped);
-    card.querySelector(".front").inert = flipped;
-    card.querySelector(".back").inert = !flipped;
-  }
   function pick(id) {
-    const card = cards.find((c) => c.dataset.program === id);
-    if (!card) return;
+    const row = rows.find((x) => x.dataset.program === id);
+    if (!row) return;
     program = id;
-    for (const c of cards) {
-      c.classList.toggle("sel", c === card);
-      for (const b of c.querySelectorAll(".pick")) b.setAttribute("aria-pressed", String(c === card));
+    for (const x of rows) {
+      x.setAttribute("aria-checked", String(x === row));
+      x.tabIndex = x === row ? 0 : -1;
     }
+    for (const i of infos) i.hidden = i.dataset.for !== id;
     chosen.querySelector(".none").hidden = true;
     chosen.querySelector(".some").hidden = false;
-    document.getElementById("chosen-name").textContent = card.querySelector("h3").textContent;
+    document.getElementById("chosen-name").textContent = row.querySelector(".pname").textContent;
     sync();
   }
-  for (const c of cards) {
-    face(c, false);
-    c.addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (btn && btn.classList.contains("pick")) return pick(c.dataset.program);
-      if (btn) { // Details / Back: flip only, focus follows to the face now showing
-        const flip = !c.classList.contains("flipped");
-        face(c, flip);
-        c.querySelector(flip ? ".back .more" : ".front .more").focus({ preventScroll: true });
-        return;
-      }
-      // a tap on the card itself chooses it and turns it over
-      pick(c.dataset.program);
-      for (const o of cards) if (o !== c) face(o, false);
-      face(c, !c.classList.contains("flipped"));
+  rows.forEach((row, i) => {
+    row.tabIndex = i === 0 ? 0 : -1;
+    row.addEventListener("click", () => pick(row.dataset.program));
+    // radiogroup keys: arrows move and choose
+    row.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = rows[(i + step + rows.length) % rows.length];
+      pick(next.dataset.program); next.focus();
     });
-  }
+  });
   for (const r of radios) r.addEventListener("change", sync);
   const fromUrl = location.hash.match(/program=([\w-]+)/);
   if (fromUrl) pick(fromUrl[1]);
