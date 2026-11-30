@@ -531,3 +531,14 @@ html.lead-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lead-card, .lead-back { animation: none; } }
 /* HYBRID is the signature program: its name carries the brand blue. */
 .prow[data-program="hybrid"] .pname { color: #1F63E0; }
+
+/* The free first week, said right under the buy button, for the plan chosen. */
+.trial-note { margin-top: 10px; text-align: center; font-size: 13.5px; color: var(--t2); }
+.trial-note .for-monthly, .trial-note[data-plan="monthly"] .for-annual { display: none; }
+.trial-note[data-plan="monthly"] .for-monthly { display: inline; }
+/* Popup: the trial is the main action; the sample week is a quiet second choice. */
+#lead-trial { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 18px; text-align: center; }
+.lead-alt { display: block; margin: 14px auto 0; padding: 8px 10px; border: 0; background: none; font: 500 14px/1.3 Barlow, sans-serif; color: var(--t3); cursor: pointer; border-radius: 8px; }
+.lead-alt:hover { color: var(--t1); background: #F5F6F8; }
+.lead-alt[hidden], #lead-form[hidden] { display: none; }
+#lead-form { margin-top: 14px; }

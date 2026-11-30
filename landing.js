@@ -69,6 +69,7 @@ for (const path of document.querySelectorAll(".chart .draw")) {
   function sync() {
     const r = radios.find((x) => x.checked) || radios[0];
     buy.dataset.plan = r.value;
+    document.getElementById("trial-note").dataset.plan = r.value;
     buy.setAttribute("href", withProgram(r.dataset.href, program));
   }
   function pick(id) {
@@ -182,6 +183,8 @@ for (const path of document.querySelectorAll(".chart .draw")) {
   const label = btn.querySelector("span");
   const pdf = document.getElementById("lead-pdf");
   const nav = document.getElementById("nav");
+  const trial = document.getElementById("lead-trial");
+  const alt = document.getElementById("lead-alt");
   const start = Date.now();
   const flags = {}; // this visit, for when storage is blocked
   const get = (k) => { try { return flags[k] || localStorage.getItem(k); } catch (e) { return flags[k]; } };
@@ -200,10 +203,13 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     if (!canOpen()) return false;
     set(SEEN);
     opener = document.activeElement;
+    // the trial button goes to the same checkout as the page: plan and program included
+    trial.setAttribute("href", document.getElementById("buy").getAttribute("href"));
     root.hidden = false;
     document.documentElement.classList.add("lead-open");
     // A phone keyboard would cover the sheet: focus the dialog there, the field on desktop.
-    (matchMedia("(pointer: coarse)").matches ? card : email).focus();
+    // focusVisible: false keeps the ring for keyboard users only, not on open
+    (matchMedia("(pointer: coarse)").matches ? card : trial).focus({ focusVisible: false });
     return true;
   }
   function close() {
@@ -232,6 +238,13 @@ for (const path of document.querySelectorAll(".chart .draw")) {
     if (document.activeElement === card) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
     else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // Not ready to try: the sample-week form, for the email.
+  alt.addEventListener("click", () => {
+    alt.hidden = true;
+    form.hidden = false;
+    email.focus();
   });
 
   function say(key) {
