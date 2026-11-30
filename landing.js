@@ -53,43 +53,90 @@ for (const path of document.querySelectorAll(".chart .draw")) {
   path.style.setProperty("--len", Math.ceil(path.getTotalLength()));
 }
 
-// Program picker: one card at a time. The choice rides along to the plans as ?program=<id>.
+// Selector: one program, one payment option, one buy link. The program rides along as ?program=<id>.
 (() => {
   const cards = [...document.querySelectorAll("[data-program]")];
-  const bar = document.getElementById("chosen");
-  const name = document.getElementById("chosen-name");
-  const go = document.getElementById("chosen-go");
-  const plans = [...document.querySelectorAll("a[data-plan]")];
+  const radios = [...document.querySelectorAll("input[name=pay]")];
+  const buy = document.getElementById("buy");
+  const chosen = document.querySelector(".chosen");
+  let program = null;
   function withProgram(href, id) {
-    if (/^https?:/i.test(href)) { const u = new URL(href); u.searchParams.set("program", id); return u.href; }
-    // "#whop-monthly" style placeholders: drop any earlier program, then append
-    const bare = href.replace(/([?&])program=[\w-]*&?/, "$1").replace(/[?&]$/, "");
-    return bare + (bare.includes("?") ? "&" : "?") + "program=" + id;
+    if (!id) return href;
+    const u = new URL(href);
+    u.searchParams.set("program", id);
+    return u.href;
+  }
+  function sync() {
+    const r = radios.find((x) => x.checked) || radios[0];
+    buy.dataset.plan = r.value;
+    buy.setAttribute("href", withProgram(r.dataset.href, program));
+  }
+  // the face you can't see is inert: no focus, no clicks, nothing read out
+  function face(card, flipped) {
+    card.classList.toggle("flipped", flipped);
+    card.querySelector(".front").inert = flipped;
+    card.querySelector(".back").inert = !flipped;
   }
   function pick(id) {
     const card = cards.find((c) => c.dataset.program === id);
     if (!card) return;
+    program = id;
     for (const c of cards) {
       c.classList.toggle("sel", c === card);
-      c.querySelector(".pick").setAttribute("aria-pressed", String(c === card));
+      for (const b of c.querySelectorAll(".pick")) b.setAttribute("aria-pressed", String(c === card));
     }
-    bar.hidden = false;
-    name.textContent = card.querySelector("h3").textContent;
-    go.setAttribute("href", "#plans?program=" + id);
-    for (const a of plans) a.setAttribute("href", withProgram(a.getAttribute("href"), id));
+    chosen.querySelector(".none").hidden = true;
+    chosen.querySelector(".some").hidden = false;
+    document.getElementById("chosen-name").textContent = card.querySelector("h3").textContent;
+    sync();
   }
-  for (const c of cards) c.addEventListener("click", () => pick(c.dataset.program));
-  go.addEventListener("click", (e) => {
-    e.preventDefault(); // "#plans?program=x" is not an element id, so scroll ourselves
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("plans").scrollIntoView({ behavior: still ? "auto" : "smooth" });
-    history.replaceState(null, "", go.getAttribute("href"));
-  });
+  for (const c of cards) {
+    face(c, false);
+    c.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn && btn.classList.contains("pick")) return pick(c.dataset.program);
+      if (btn) { // Details / Back: flip only, focus follows to the face now showing
+        const flip = !c.classList.contains("flipped");
+        face(c, flip);
+        c.querySelector(flip ? ".back .more" : ".front .more").focus({ preventScroll: true });
+        return;
+      }
+      // a tap on the card itself chooses it and turns it over
+      pick(c.dataset.program);
+      for (const o of cards) if (o !== c) face(o, false);
+      face(c, !c.classList.contains("flipped"));
+    });
+  }
+  for (const r of radios) r.addEventListener("change", sync);
   const fromUrl = location.hash.match(/program=([\w-]+)/);
   if (fromUrl) pick(fromUrl[1]);
+  sync();
 })();
 
-// Header: dark glass once the page scrolls; burger opens the menu below 1100px, any link closes it.
+// Gallery: tabs over the four preview screens (arrow keys move between them).
+(() => {
+  const tabs = [...document.querySelectorAll(".thumbs [role=tab]")];
+  function show(t, focus) {
+    for (const x of tabs) {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    }
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t));
+    t.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); show(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); show(tabs[tabs.length - 1], true); }
+    });
+  });
+})();
+
+// Header: soft shadow once the page scrolls; burger opens the menu below 1100px, any link closes it.
 (() => {
   const nav = document.getElementById("nav");
   const burger = document.getElementById("burger");
