@@ -19,7 +19,7 @@
         if (k in t) el.setAttribute(a, t[k]);
       }
     }
-    document.getElementById("lang-toggle").textContent = lang === "fr" ? "EN" : "FR";
+    // the switch shows both languages; CSS lights the current one from <html lang>
     set(lang);
   }
   document.getElementById("lang-toggle").addEventListener("click", () =>
