@@ -920,7 +920,7 @@ html.lead-open { overflow: hidden; }
 .pay .best, .pay .was > span { white-space: nowrap; }
 
 /* Six programs in two columns (three rows of two) so the plans and their prices come up sooner. */
-.plist { grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.plist { grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
 .plist .prow { position: relative; gap: 12px; padding: 14px 40px 14px 14px; background: var(--r1); }
 .plist .prow:hover { background: var(--r1h); }
 .plist .prow[aria-checked="true"] { background: var(--card); }
