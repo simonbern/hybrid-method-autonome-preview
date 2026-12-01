@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing.css">
-<script>try{var t=localStorage.getItem("hm_theme")}catch(e){}document.documentElement.dataset.theme=t=="dark"?"dark":"light"</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,7 +25,6 @@
   </nav>
   <div class="nav-end">
     <button class="lang-seg" id="lang-toggle" type="button" aria-label="Passer en anglais" data-i18n-aria-label="toggle_label"><span class="ls-en">EN</span><span class="ls-fr">FR</span></button>
-    <button class="theme" id="theme-toggle" type="button" aria-label="Mode sombre" data-i18n-aria-label="theme_dark"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="btn nav-cta" href="#choose" data-i18n="nav_cta">Essai gratuit</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-i18n-aria-label="menu_label"><span></span></button>
   </div>
@@ -76,6 +74,7 @@
       <button class="prow" type="button" role="radio" aria-checked="false" data-program="build-physique" aria-describedby="pd-build-physique"><img class="pico" src="img/prog-build-physique.png" alt="" width="38" height="38"><span class="ptxt"><span class="pname" data-i18n="p_physique">BUILD Physique</span><span class="pdesc" id="pd-build-physique" data-i18n="p_physique_d">Prendre du muscle et dessiner ta silhouette.</span><span class="pmore"><span class="pmi"><span class="pm"><b data-i18n="for_who">Pour qui</b> <span data-i18n="physique_who">Tu vises un développement musculaire esthétique : proportions, symétrie, points faibles.</span></span><span class="pm"><b data-i18n="for_goal">Objectif</b> <span data-i18n="physique_goal">Dessiner ta silhouette. Les grands mouvements ouvrent chaque séance, puis vient plus d’isolation qu’ailleurs, toujours encadrée.</span></span></span></span></span><span class="ptick" aria-hidden="true"></span></button>
       <button class="prow" type="button" role="radio" aria-checked="false" data-program="summit" aria-describedby="pd-summit"><img class="pico" src="img/prog-summit.png" alt="" width="38" height="38"><span class="ptxt"><span class="pname" data-i18n="p_summit">SUMMIT</span><span class="pdesc" id="pd-summit" data-i18n="p_summit_d">Te préparer pour la montagne et l’altitude.</span><span class="pmore"><span class="pmi"><span class="pm"><b data-i18n="for_who">Pour qui</b> <span data-i18n="summit_who">Tu prépares la montagne.</span></span><span class="pm"><b data-i18n="for_goal">Objectif</b> <span data-i18n="summit_goal">De la force fonctionnelle, de l’endurance en dénivelé et porter une charge longtemps. Le dimanche, une longue sortie en dénivelé ou avec un sac chargé.</span></span></span></span></span><span class="ptick" aria-hidden="true"></span></button>
     </div>
+    <div class="pdetail" id="pdetail" hidden></div>
 
     <h2 class="pick-t" data-i18n="your_plan">Ta formule</h2>
     <p class="pick-hint" data-i18n="offer">Offre fin de saison 2026, première semaine gratuite</p>
@@ -93,13 +92,12 @@
       </label>
     </fieldset>
 
-    <a class="btn buy-btn" id="buy" data-plan="annual" href="https://whop.com/checkout/plan_PKQPfiR7Ujysy"><span class="for-annual" data-i18n="btn_a">Essayer l’annuel gratuitement</span><span class="for-monthly" data-i18n="btn_m">Essayer le mensuel gratuitement</span></a>
-    <p class="trial-note" id="trial-note" data-plan="annual"><span class="for-annual" data-i18n="trial_a">7 jours gratuits, puis facturé à l’année. Annulable en tout temps.</span><span class="for-monthly" data-i18n="trial_m">7 jours gratuits, puis 59 $ par mois. Annulable en tout temps.</span></p>
+    <a class="btn buy-btn" id="buy" data-plan="annual" href="https://whop.com/checkout/plan_PKQPfiR7Ujysy"><span class="for-annual" data-i18n="btn_a">Essayer l’annuel gratuitement</span><span class="for-monthly" data-i18n="btn_m">Choisir le mensuel</span></a>
+    <p class="trial-note" id="trial-note" data-plan="annual"><span class="for-annual" data-i18n="trial_a">7 jours gratuits, puis facturé à l’année.</span><span class="for-monthly" data-i18n="trial_m">59 $ par mois.</span></p>
 
     <ul class="checks">
       <li data-i18n="c1">Un plan posté chaque semaine dans ton calendrier</li>
       <li data-i18n="c2">Ajusté à ce que tu as vraiment fait : charges, RPE et commentaires</li>
-      <li data-i18n="c6">Annulable en tout temps</li>
     </ul>
     <details class="more-info">
       <summary><span data-i18n="more_info">Plus de détails</span></summary>
@@ -204,7 +202,7 @@
 <section id="story"><div class="wrap">
   <div class="story-head rv">
     <h2 data-i18n="proof_title">Du triathlon à la haute montagne</h2>
-    <div><p class="bio" data-i18n="proof_bio">Xavier Ladouceur a commencé avec 40 lb à perdre. Avec la Hybrid Method, il a terminé un Ironman, gravi trois fois le Kilimandjaro et, à 23 ans, il est devenu le plus jeune Québécois au sommet de l’Everest.</p><p class="lead" data-i18n="proof_lead">La même méthode pour la force, l’endurance et la montagne.</p></div>
+    <div><p class="bio" data-i18n="proof_bio">Xavier Ladouceur a commencé avec 40 lb à perdre. Avec la Hybrid Method, il a terminé un Ironman, gravi trois fois le Kilimandjaro et, à 23 ans, il est devenu le plus jeune Québécois au sommet de l’Everest.</p><p class="lead" data-i18n="proof_lead">La même méthode pour la force, l’endurance et la montagne.</p><div class="cta-row"><a class="btn" href="#choose" data-i18n="proof_cta">Obtenir mon programme</a></div></div>
   </div>
   <div class="mosaic">
     <figure class="m-big rv"><img src="img/proof-everest.jpg" alt="Xavier au sommet de l’Everest" data-i18n-alt="alt_flag" loading="lazy"><figcaption data-i18n="cap_flag">Au sommet de l’Everest</figcaption></figure>
@@ -266,7 +264,6 @@
     <details class="rv"><summary><span data-i18n="q1">Quelles montres sont compatibles ?</span></summary><p data-i18n="a1">Toute montre qui se synchronise avec ton calendrier : Garmin, Coros, Suunto, Polar, Wahoo, et l’Apple Watch par une application.</p></details>
     <details class="rv"><summary><span data-i18n="q2">Puis-je changer de programme ?</span></summary><p data-i18n="a2">Oui, depuis le lien de ton questionnaire.</p></details>
     <details class="rv"><summary><span data-i18n="q3">Et si je me blesse ?</span></summary><p data-i18n="a3">Note-le dans ton questionnaire ou dans le commentaire d’une séance, et la semaine suivante s’adapte. Pour toute blessure, consulte un professionnel de la santé.</p></details>
-    <details class="rv"><summary><span data-i18n="q4">Puis-je annuler ?</span></summary><p data-i18n="a4">Oui, en tout temps, depuis ton compte Whop.</p></details>
     <details class="rv"><summary><span data-i18n="q5">En quelle langue ?</span></summary><p data-i18n="a5">La page et le questionnaire existent en français et en anglais. Change de langue avec le bouton en haut de la page.</p></details>
   </div>
   <div class="faq-end rv"><p data-i18n="faq_lead">Prêt à commencer ? Choisis ta formule.</p><a class="btn" href="#choose" data-i18n="cta">Essayer 7 jours gratuits</a></div>
@@ -287,7 +284,7 @@
     <div class="lead-view" id="lead-ask">
       <div class="lead-visual" aria-hidden="true"><span class="lc lc1"><span class="lc-d" data-i18n="lead_d1">Lundi</span><span class="lc-t" data-i18n="g_wo1">Haut du corps - poitrine, dos, bras</span><span class="lc-m" data-i18n="lead_m1">5 exercices</span></span><span class="lc lc2"><span class="lc-d" data-i18n="lead_d2">Mardi</span><span class="lc-t" data-i18n="g_wo2">Course facile 25 min</span><span class="lc-m" data-i18n="lead_m2">Effort 4 sur 10</span></span><span class="lc lc3"><span class="lc-d" data-i18n="lead_d6">Samedi</span><span class="lc-t" data-i18n="g_wo5">Sortie longue 40 min</span><span class="lc-m" data-i18n="lead_m6">Effort 5 sur 10</span></span></div>
       <h2 id="lead-h" data-i18n="lead_h">Essaie le système gratuitement pendant 7 jours</h2>
-      <p class="lead-p" data-i18n="lead_p">Réponds au questionnaire, connecte ta montre, et ta première semaine arrive dans ton calendrier, faite pour toi. Annulable en tout temps.</p>
+      <p class="lead-p" data-i18n="lead_p">Réponds au questionnaire, connecte ta montre, et ta première semaine arrive dans ton calendrier, faite pour toi.</p>
       <a class="btn lead-cta" id="lead-trial" href="https://whop.com/checkout/plan_PKQPfiR7Ujysy" data-i18n="lead_trial">Commencer ma semaine gratuite</a>
       <button class="lead-alt" id="lead-alt" type="button" data-i18n="lead_alt">Pas encore prêt ? Reçois une semaine type en PDF</button>
       <form id="lead-form" novalidate hidden>
@@ -451,8 +448,8 @@
     "summit_who": "Tu prépares la montagne.",
     "summit_goal": "De la force fonctionnelle, de l’endurance en dénivelé et porter une charge longtemps. Le dimanche, une longue sortie en dénivelé ou avec un sac chargé.",
     "your_plan": "Ta formule",
-    "trial_a": "7 jours gratuits, puis facturé à l’année. Annulable en tout temps.",
-    "trial_m": "7 jours gratuits, puis 59 $ par mois. Annulable en tout temps.",
+    "trial_a": "7 jours gratuits, puis facturé à l’année.",
+    "trial_m": "59 $ par mois.",
     "lead_trial": "Commencer ma semaine gratuite",
     "lead_alt": "Pas encore prêt ? Reçois une semaine type en PDF",
     "offer": "Offre fin de saison 2026, première semaine gratuite",
@@ -464,6 +461,7 @@
     "cta": "Essayer 7 jours gratuits",
     "proof_title": "Du triathlon à la haute montagne",
     "proof_lead": "La même méthode pour la force, l’endurance et la montagne.",
+    "proof_cta": "Obtenir mon programme",
     "proof_bio": "Xavier Ladouceur a commencé avec 40 lb à perdre. Avec la Hybrid Method, il a terminé un Ironman, gravi trois fois le Kilimandjaro et, à 23 ans, il est devenu le plus jeune Québécois au sommet de l’Everest.",
     "cap_ironman": "Ironman Texas",
     "cap_flag": "Au sommet de l’Everest",
@@ -520,8 +518,7 @@
     "c3": "Synchronisé avec ta montre",
     "c4": "Des notes nutrition pour chaque jour",
     "c5": "Six programmes au choix",
-    "c6": "Annulable en tout temps",
-    "btn_m": "Essayer le mensuel gratuitement",
+    "btn_m": "Choisir le mensuel",
     "btn_a": "Essayer l’annuel gratuitement",
     "who_title": "Pour l’athlète qui s’entraîne seul",
     "who_body": "Tu veux la méthode Hybrid Method sans le prix d’un coaching. Ton plan se construit chaque semaine à partir de ce que tu notes.",
@@ -538,8 +535,6 @@
     "a2": "Oui, depuis le lien de ton questionnaire.",
     "q3": "Et si je me blesse ?",
     "a3": "Note-le dans ton questionnaire ou dans le commentaire d’une séance, et la semaine suivante s’adapte. Pour toute blessure, consulte un professionnel de la santé.",
-    "q4": "Puis-je annuler ?",
-    "a4": "Oui, en tout temps, depuis ton compte Whop.",
     "q5": "En quelle langue ?",
     "a5": "La page et le questionnaire existent en français et en anglais. Change de langue avec le bouton en haut de la page.",
     "f_plans": "Formules",
@@ -554,8 +549,6 @@
     "page_title": "Le système Hybrid Method",
     "page_desc": "Ton plan d’entraînement, construit chaque semaine à partir de tes vraies données.",
     "toggle_label": "Passer en anglais",
-    "theme_dark": "Mode sombre",
-    "theme_light": "Mode clair",
     "pg_title": "Un peu plus loin chaque semaine",
     "pg_lead": "Ton plan monte par blocs de quatre semaines. La quatrième est plus légère, pour que ton corps absorbe le travail.",
     "chart_title": "Charge d’entraînement sur 12 semaines",
@@ -576,7 +569,7 @@
     "wk12": "S12",
     "lead_close": "Fermer",
     "lead_h": "Essaie le système gratuitement pendant 7 jours",
-    "lead_p": "Réponds au questionnaire, connecte ta montre, et ta première semaine arrive dans ton calendrier, faite pour toi. Annulable en tout temps.",
+    "lead_p": "Réponds au questionnaire, connecte ta montre, et ta première semaine arrive dans ton calendrier, faite pour toi.",
     "lead_email": "Ton courriel",
     "lead_consent": "Envoie-moi aussi des conseils et des offres par courriel (tu peux te désabonner en tout temps)",
     "lead_btn": "Recevoir la semaine type",
@@ -749,8 +742,8 @@
     "summit_who": "You are training for the mountains.",
     "summit_goal": "Functional strength, endurance on climbs and carrying a load for a long time. On Sundays, a long outing with elevation or a loaded pack.",
     "your_plan": "Your plan",
-    "trial_a": "7 days free, then billed annually. Cancel anytime.",
-    "trial_m": "7 days free, then $59 a month. Cancel anytime.",
+    "trial_a": "7 days free, then billed annually.",
+    "trial_m": "$59 a month.",
     "lead_trial": "Start my free week",
     "lead_alt": "Not ready yet? Get a sample week as a PDF",
     "offer": "End of season 2026 offer, first week free",
@@ -762,6 +755,7 @@
     "cta": "Try it free for 7 days",
     "proof_title": "From triathlon to high mountains",
     "proof_lead": "One method for strength, endurance and the mountains.",
+    "proof_cta": "Get my program",
     "proof_bio": "Xavier Ladouceur started with 40 lb to lose. With the Hybrid Method, he finished an Ironman, climbed Kilimanjaro three times and, at 23, became the youngest Quebecer to reach the summit of Everest.",
     "cap_ironman": "Ironman Texas",
     "cap_flag": "On the summit of Everest",
@@ -818,8 +812,7 @@
     "c3": "Synced to your watch",
     "c4": "Nutrition notes for every day",
     "c5": "Six programs to choose from",
-    "c6": "Cancel anytime",
-    "btn_m": "Try Monthly free",
+    "btn_m": "Choose Monthly",
     "btn_a": "Try Annual free",
     "who_title": "For athletes who train on their own",
     "who_body": "You want the Hybrid Method without the price of coaching. Your plan is built every week from what you log.",
@@ -836,8 +829,6 @@
     "a2": "Yes, from your questionnaire link.",
     "q3": "What if I get injured?",
     "a3": "Note it in your questionnaire or in a workout comment, and next week adapts. For any injury, see a health professional.",
-    "q4": "Can I cancel?",
-    "a4": "Yes, anytime, from your Whop account.",
     "q5": "Which language?",
     "a5": "The page and the questionnaire come in French and English. Switch language with the button at the top of the page.",
     "f_plans": "Plans",
@@ -852,8 +843,6 @@
     "page_title": "Hybrid Method System",
     "page_desc": "Your training plan, built every week from your real data.",
     "toggle_label": "Switch to French",
-    "theme_dark": "Dark mode",
-    "theme_light": "Light mode",
     "pg_title": "A little further every week",
     "pg_lead": "Your plan builds in blocks of four weeks. The fourth is lighter, so your body can absorb the work.",
     "chart_title": "Training load over 12 weeks",
@@ -874,7 +863,7 @@
     "wk12": "W12",
     "lead_close": "Close",
     "lead_h": "Try the system free for 7 days",
-    "lead_p": "Answer the questionnaire, connect your watch, and your first week lands in your calendar, built for you. Cancel anytime.",
+    "lead_p": "Answer the questionnaire, connect your watch, and your first week lands in your calendar, built for you.",
     "lead_email": "Your email",
     "lead_consent": "Also send me tips and offers by email (you can unsubscribe anytime)",
     "lead_btn": "Get the sample week",

@@ -44,58 +44,11 @@
   --sh: 22,32,58;    /* shadow colour, as r,g,b */
   --sh2: 20,27,45;
   --floor: rgba(22,32,58,.30);
-  --btn: #1F63E0;    /* solid buttons and the Best value tag keep this blue in both themes */
+  --btn: #1F63E0;    /* solid buttons and the Best value tag use this blue */
   --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.4' fill='none' stroke='%231F63E0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --lift: 0 1px 2px rgba(var(--sh),.06), 0 10px 24px -14px rgba(var(--sh),.28);
   color-scheme: light;
 }
-
-/* Dark: near-black page, surfaces a step lighter instead of shadows, the blue lifted for text. */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0B0D12;
-  --alt: #14171F;
-  --r1: #171B24;
-  --card: #1B1F29;
-  --hover: #13161D;
-  --r1h: #1F2430;
-  --langh: #232835;
-  --alth: #1B1F29;
-  --sel: #172743;
-  --pale: #172440;
-  --paleh: #1C2D50;
-  --seg: #161A22;
-  --t1: #F2F4F8;
-  --t2: #A9B1C1;
-  --t3: #7D8699;
-  --brand: #4C8DFF;
-  --ink: #4C8DFF;
-  --ink-hi: #6FA3FF;
-  --nav: rgba(11,13,18,.86);
-  --glass: rgba(39,44,56,.92);
-  --glassh: #2E3442;
-  --pop: #14171F;
-  --popv: #1B1F29;
-  --lc: #262B37;
-  --ring: #3A4150;
-  --ring2: #444C5D;
-  --tick: #F2F4F8; --tick-fg: #0B0D12;
-  --mock: #000000;
-  --strap: #262A33;
-  --lite-bar: #3A4150;
-  --shade: rgba(0,0,0,.66);
-  --grid: rgba(255,255,255,.07);
-  --deload: #7D8699;
-  --logo-m: #F2F4F8;
-  --scrim: rgba(0,0,0,.66);
-  --err: #FF8A80; --err-bg: #3A1D1D;
-  --hl: rgba(255,255,255,.06);
-  --sh: 0,0,0; --sh2: 0,0,0;
-  --floor: rgba(0,0,0,.8);
-  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.4' fill='none' stroke='%234C8DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-/* the navy line icons turn near-white */
-html[data-theme="dark"] .pico { filter: brightness(0) invert(.95); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -161,11 +114,6 @@ html[lang=fr] .wm-sub { order: -1; }
 }
 .lang { font: 600 14px/1 Barlow, sans-serif; letter-spacing: .02em; color: var(--t1); background: var(--r1); border: 0; border-radius: var(--rad-s); padding: 11px 14px; cursor: pointer; transition: background-color .2s var(--ease); }
 .lang:hover { background: var(--langh); }
-/* theme button: the same block as the language one, square, a moon in light and a sun in dark */
-.theme { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
-.theme svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.theme .sun, html[data-theme="dark"] .theme .moon { display: none; }
-html[data-theme="dark"] .theme .sun { display: block; }
 
 /* Selector: product page. Gallery left (sticky), choices right */
 .shop { padding: 112px 0 var(--s5); }
@@ -560,7 +508,6 @@ html.lead-open { overflow: hidden; }
 /* the tag gets its own line in both tiles (empty in Monthly) so the prices line up */
 .pay .o-name { display: grid; grid-template-rows: auto 24px; row-gap: 8px; justify-items: start; }
 .pay .best { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; }
-html[data-theme="dark"] .pay .opt input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.5L11 4.4' fill='none' stroke='%230B0D12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ---------- Below the selector: one idea per section, real product visuals, soft fills ---------- */
 .sec-head { max-width: 760px; margin-bottom: var(--s5); }
@@ -620,7 +567,7 @@ html[data-theme="dark"] .pay .opt input:checked { background-image: url("data:im
 .v-prog .on { background: var(--card); color: var(--t1); box-shadow: var(--lift); }
 .v-prog .on i { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--tick); display: grid; place-items: center; }
 .v-prog .on i::after { content: ""; width: 7px; height: 4px; border: 2px solid var(--tick-fg); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
-html[data-theme="dark"] .v-prog img { filter: brightness(0) invert(.95); }
+
 .v-q > b { font: 600 15px/1.2 Barlow, sans-serif; color: var(--t1); }
 .v-q .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; width: 220px; }
 .v-q .opts span { padding: 11px 12px; border-radius: 12px; background: var(--r1h); font: 500 14px/1 Barlow, sans-serif; color: var(--t2); }
@@ -775,9 +722,9 @@ html[data-theme="dark"] .v-prog img { filter: brightness(0) invert(.95); }
 .brands .b-whoop { height: 11px; }
 .more-brands { font-size: 13px; letter-spacing: 2px; line-height: 1; color: var(--t3); }
 .brands .b-garmin { width: auto; height: 13px; }
-/* Secondary buttons were pale blue on a pale band: give them a solid fill that reads in both themes. */
+/* Secondary buttons were pale blue on a pale band: give them a solid fill. */
 :root { --solid: #141B2D; --solid-fg: #fff; --solid-h: #222B42; }
-html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFFFFF; }
+
 .btn.light { color: var(--solid-fg); background: var(--solid); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 16px -8px rgba(var(--sh),.5); }
 .btn.light:hover { background: var(--solid-h); }
 
@@ -803,7 +750,7 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
   /* tap targets */
   .home { min-height: 40px; }
   .lang { min-height: 40px; }
-  .theme { width: 40px; height: 40px; }
+
   .thumbs button { min-height: 40px; }
   .pv-nav { width: 40px; height: 40px; }
   .more-info summary { min-height: 40px; }
@@ -903,7 +850,7 @@ html[data-theme="dark"] { --solid: #F2F4F8; --solid-fg: #0B0D12; --solid-h: #FFF
 .thumbs { background: transparent; padding: 0; gap: 4px; }
 .thumbs button { color: var(--t3); font-weight: 500; }
 .thumbs button[aria-selected="true"] { background: var(--r1); color: var(--t1); font-weight: 600; box-shadow: none; }
-html[data-theme="dark"] .thumbs button[aria-selected="true"] { background: #262B37; color: #fff; }
+
 /* Opening on desktop: text beside the photo, not above it. */
 @media (min-width: 901px) {
   .opening { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
@@ -912,20 +859,17 @@ html[data-theme="dark"] .thumbs button[aria-selected="true"] { background: #262B
   .opening h2 { font-size: clamp(40px, 4vw, 60px); }
   .open-media img { aspect-ratio: 4 / 5; object-position: 32% 30%; }
 }
-/* Brand marks in their own colours: Strava orange; Garmin and WHOOP black, white on dark (their reverse versions). */
+/* Brand marks in their own colours: Strava orange; Garmin and WHOOP black. */
 .brands .b-strava { color: #FC4C02; }
 .brands .b-garmin, .brands .b-whoop { color: #000; }
-html[data-theme="dark"] .brands .b-garmin, html[data-theme="dark"] .brands .b-whoop { color: #fff; }
 
 /* Language: a small EN/FR switch, the current one in a pill. Theme: a bare icon. */
 .lang-seg { display: inline-flex; align-items: center; padding: 3px; border: 0; border-radius: 999px; background: var(--r1); cursor: pointer; }
 .lang-seg span { font: 600 13px/1 Barlow, sans-serif; letter-spacing: .02em; padding: 8px 11px; border-radius: 999px; color: var(--t3); transition: background-color .2s var(--ease), color .2s var(--ease); }
 html[lang="en"] .lang-seg .ls-en, html[lang="fr"] .lang-seg .ls-fr { background: var(--card); color: var(--t1); box-shadow: 0 1px 2px rgba(var(--sh),.14); }
-html[data-theme="dark"][lang="en"] .lang-seg .ls-en, html[data-theme="dark"][lang="fr"] .lang-seg .ls-fr { background: #2A3040; color: #fff; }
-.lang-seg:focus-visible, .theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.theme { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; background: transparent; color: var(--t3); cursor: pointer; border-radius: 999px; transition: color .2s var(--ease); }
-.theme:hover { color: var(--t1); }
-.theme svg { width: 20px; height: 20px; }
+
+.lang-seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 .burger { background: transparent !important; }
 
 /* Step 2: a real questionnaire card. */
@@ -960,16 +904,16 @@ html[data-theme="dark"][lang="en"] .lang-seg .ls-en, html[data-theme="dark"][lan
 /* ---------- Review 2026-12: softer day palette, one discount colour ---------- */
 /* Black stays for titles and text, the brand blue carries every button and accent. */
 :root { --tick: var(--btn); --solid: var(--btn); --solid-h: var(--ink-hi); --deal: #FF6B4A; }
-html[data-theme="dark"] { --deal: #FF7A5C; }
+
 /* the bento app panels: a light app in day mode instead of black slabs */
-html:not([data-theme="dark"]) .mock { --mock: #fff; color: #1c1c1e; box-shadow: 0 -1px 0 rgba(var(--sh),.05), 0 -14px 40px -24px rgba(var(--sh),.30); }
-html:not([data-theme="dark"]) .mock .strip { background: #F2F2F7; }
-html:not([data-theme="dark"]) .mock :is(.dc, .next li, .ex) { background: #F2F2F7; color: #3c3c43; }
-html:not([data-theme="dark"]) .mock .set { background: #E5E5EA; color: #6c6c70; }
-html:not([data-theme="dark"]) .mock :is(.dc .dl, .ex > b, .scr-head b, .mk-log .set b, .mk-food p b) { color: #1c1c1e; }
-html:not([data-theme="dark"]) .mock .dc.sel { box-shadow: inset 0 0 0 2px #1c1c1e; }
-html:not([data-theme="dark"]) .mock :is(.mk-food p, .ex p, .mk-log .set.done) { color: #3c3c43; }
-html:not([data-theme="dark"]) .mock :is(.cap, .next em, .scr-head span, .log) { color: #6c6c70; }
+.mock { --mock: #fff; color: #1c1c1e; box-shadow: 0 -1px 0 rgba(var(--sh),.05), 0 -14px 40px -24px rgba(var(--sh),.30); }
+.mock .strip { background: #F2F2F7; }
+.mock :is(.dc, .next li, .ex) { background: #F2F2F7; color: #3c3c43; }
+.mock .set { background: #E5E5EA; color: #6c6c70; }
+.mock :is(.dc .dl, .ex > b, .scr-head b, .mk-log .set b, .mk-food p b) { color: #1c1c1e; }
+.mock .dc.sel { box-shadow: inset 0 0 0 2px #1c1c1e; }
+.mock :is(.mk-food p, .ex p, .mk-log .set.done) { color: #3c3c43; }
+.mock :is(.cap, .next em, .scr-head span, .log) { color: #6c6c70; }
 /* Discount colour: only the discount tags, the Best value badge and the annual card's edge. */
 .pay .best, .pay .was > span { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--deal); color: #fff; font: 700 12px/1 Barlow, sans-serif; letter-spacing: .02em; }
 .pay .best { text-transform: uppercase; letter-spacing: .04em; }
@@ -978,3 +922,24 @@ html:not([data-theme="dark"]) .mock :is(.cap, .next em, .scr-head span, .log) { 
 .app-txt { white-space: normal; }
 .app-txt { text-align: center; }
 .pay .best, .pay .was > span { white-space: nowrap; }
+
+/* Six programs in two columns (three rows of two) so the plans and their prices come up sooner. */
+.plist { grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.plist .prow { position: relative; gap: 12px; padding: 14px 40px 14px 14px; background: var(--r1); }
+.plist .prow:hover { background: var(--r1h); }
+.plist .prow[aria-checked="true"] { background: var(--card); }
+.plist .pico { width: 30px; height: 30px; }
+.plist .pname { font-size: 16px; }
+.plist .pdesc { font-size: 13.5px; line-height: 1.4; }
+.plist .ptick { position: absolute; top: 14px; right: 12px; width: 20px; height: 20px; margin: 0; }
+.plist .pmi { font-size: 13px; }
+@media (max-width: 640px) {
+  .plist .prow { flex-direction: column; gap: 8px; padding: 12px 12px 14px; }
+  .plist .pico { width: 28px; height: 28px; }
+  .plist .pname { font-size: 15px; }
+  .plist .pdesc { font-size: 13px; }
+}
+.plist .pmore { display: none; }
+.pdetail { display: grid; gap: 6px; margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 1px 2px rgba(var(--sh2),.06), 0 8px 24px -10px rgba(var(--sh2),.22); font-size: 14px; line-height: 1.45; color: var(--t2); }
+.pdetail[hidden] { display: none; }
+.story-head { align-items: start; } .story-head .cta-row { margin-top: var(--s3); }

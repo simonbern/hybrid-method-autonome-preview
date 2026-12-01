@@ -25,23 +25,6 @@
   document.getElementById("lang-toggle").addEventListener("click", () =>
     apply(document.documentElement.lang === "fr" ? "en" : "fr"));
   apply(initial);
-
-  // Theme: the inline script in <head> already set data-theme before paint (light unless the visitor chose dark).
-  // The button flips it and remembers it.
-  const html = document.documentElement, btn = document.getElementById("theme-toggle");
-  function theme(t) {
-    html.dataset.theme = t;
-    // the label names what a press does; data-i18n-aria-label lets a language switch re-translate it
-    const key = t === "dark" ? "theme_light" : "theme_dark";
-    btn.dataset.i18nAriaLabel = key;
-    btn.setAttribute("aria-label", table[html.lang === "fr" ? "fr" : "en"][key]);
-  }
-  btn.addEventListener("click", () => {
-    const t = html.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("hm_theme", t); } catch (e) {}
-    theme(t);
-  });
-  theme(html.dataset.theme === "dark" ? "dark" : "light");
 })();
 
 // Reveal on scroll, strictly in DOM order: when an item enters view, every
@@ -88,6 +71,9 @@
     const row = rows.find((x) => x.dataset.program === id);
     if (!row) return;
     program = id;
+    // the grid is two columns: the chosen program's details show once, full width, under it
+    const d = document.getElementById("pdetail");
+    d.innerHTML = row.querySelector(".pmi").innerHTML; d.hidden = false;
     for (const x of rows) {
       x.setAttribute("aria-checked", String(x === row));
       x.tabIndex = x === row ? 0 : -1;
