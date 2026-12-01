@@ -26,11 +26,9 @@
     apply(document.documentElement.lang === "fr" ? "en" : "fr"));
   apply(initial);
 
-  // Theme: the inline script in <head> already set data-theme before paint (stored choice, else the OS).
-  // The button flips it and remembers it; with no stored choice the page follows an OS change.
+  // Theme: the inline script in <head> already set data-theme before paint (light unless the visitor chose dark).
+  // The button flips it and remembers it.
   const html = document.documentElement, btn = document.getElementById("theme-toggle");
-  const os = matchMedia("(prefers-color-scheme: dark)");
-  const savedTheme = () => { try { return localStorage.getItem("hm_theme"); } catch (e) { return null; } };
   function theme(t) {
     html.dataset.theme = t;
     // the label names what a press does; data-i18n-aria-label lets a language switch re-translate it
@@ -43,7 +41,6 @@
     try { localStorage.setItem("hm_theme", t); } catch (e) {}
     theme(t);
   });
-  os.addEventListener("change", (e) => { if (!["dark", "light"].includes(savedTheme())) theme(e.matches ? "dark" : "light"); });
   theme(html.dataset.theme === "dark" ? "dark" : "light");
 })();
 
