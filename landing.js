@@ -5,7 +5,7 @@
   const set = (l) => { try { localStorage.setItem("hm_lang", l); } catch (e) {} };
   const stored = get();
   // The offer is English first: French only when the visitor switched to it.
-  const initial = ["fr", "en"].includes(stored) ? stored : "en";
+  const initial = ["en", "fr", "es", "hi"].includes(stored) ? stored : "en";
   const ATTRS = ["alt", "content", "aria-label", "placeholder"]; // data-i18n-<attr>="key" sets that attribute
   function apply(lang) {
     const t = table[lang];
@@ -19,11 +19,10 @@
         if (k in t) el.setAttribute(a, t[k]);
       }
     }
-    // the switch shows both languages; CSS lights the current one from <html lang>
+    document.getElementById("lang-toggle").value = lang;
     set(lang);
   }
-  document.getElementById("lang-toggle").addEventListener("click", () =>
-    apply(document.documentElement.lang === "fr" ? "en" : "fr"));
+  document.getElementById("lang-toggle").addEventListener("change", (e) => apply(e.target.value));
   apply(initial);
 })();
 
@@ -161,7 +160,7 @@
       s.style.letterSpacing = ls + "px"; s.style.marginRight = -ls + "px"; // trailing space after the last letter
     }
   }
-  document.getElementById("lang-toggle").addEventListener("click", fit);
+  document.getElementById("lang-toggle").addEventListener("change", fit);
   addEventListener("resize", fit);
   document.fonts.ready.then(fit);
   fit();
@@ -187,7 +186,7 @@
   const flags = {}; // this visit, for when storage is blocked
   const get = (k) => { try { return flags[k] || localStorage.getItem(k); } catch (e) { return flags[k]; } };
   const set = (k) => { flags[k] = "1"; try { localStorage.setItem(k, "1"); } catch (e) {} };
-  const lang = () => (document.documentElement.lang === "fr" ? "fr" : "en");
+  const lang = () => document.documentElement.lang;
   let opener = null;
 
   document.addEventListener("click", (e) => {
@@ -249,8 +248,8 @@
     err.dataset.i18n = key; // a language switch re-translates it with the rest
     err.textContent = table[lang()][key];
   }
-  const pdfHref = () => `free-week-${lang()}.pdf`;
-  document.getElementById("lang-toggle").addEventListener("click", () => pdf.setAttribute("href", pdfHref()));
+  const pdfHref = () => `free-week-${lang() === "fr" ? "fr" : "en"}.pdf`; // the sample week exists in English and French
+  document.getElementById("lang-toggle").addEventListener("change", () => pdf.setAttribute("href", pdfHref()));
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

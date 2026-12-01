@@ -395,7 +395,7 @@ details[open] > summary::after { transform: rotate(45deg); }
 .pinfo-item b { color: var(--t1); font-weight: 600; }
 @media (max-width: 900px) { .prow { padding: 14px 14px 14px 12px; gap: 14px; } .pico { width: 34px; height: 34px; } }
 html[lang="fr"] .pm b::after { content: "\00a0:"; }
-html[lang="en"] .pm b::after { content: ":"; }
+html:not([lang="fr"]) .pm b::after { content: ":"; }
 
 /* The chosen row opens to say who it is for, inside its own card: the height
    grows from 0 (grid rows 0fr to 1fr), so the card opens instead of jumping. */
@@ -864,11 +864,7 @@ html.lead-open { overflow: hidden; }
 .brands .b-garmin, .brands .b-whoop { color: #000; }
 
 /* Language: a small EN/FR switch, the current one in a pill. Theme: a bare icon. */
-.lang-seg { display: inline-flex; align-items: center; padding: 3px; border: 0; border-radius: 999px; background: var(--r1); cursor: pointer; }
-.lang-seg span { font: 600 13px/1 Barlow, sans-serif; letter-spacing: .02em; padding: 8px 11px; border-radius: 999px; color: var(--t3); transition: background-color .2s var(--ease), color .2s var(--ease); }
-html[lang="en"] .lang-seg .ls-en, html[lang="fr"] .lang-seg .ls-fr { background: var(--card); color: var(--t1); box-shadow: 0 1px 2px rgba(var(--sh),.14); }
 
-.lang-seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .burger { background: transparent !important; }
 
@@ -943,3 +939,11 @@ html[lang="en"] .lang-seg .ls-en, html[lang="fr"] .lang-seg .ls-fr { background:
 .pdetail { display: grid; gap: 6px; margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 1px 2px rgba(var(--sh2),.06), 0 8px 24px -10px rgba(var(--sh2),.22); font-size: 14px; line-height: 1.45; color: var(--t2); }
 .pdetail[hidden] { display: none; }
 .story-head { align-items: start; } .story-head .cta-row { margin-top: var(--s3); }
+
+/* Language menu: a native select, styled like the old switch (a soft pill, a small chevron). */
+.lang-sel { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 30px 0 14px; border: 0; border-radius: 999px; background: var(--r1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%235A6276' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center / 12px no-repeat; color: var(--t1); font: 600 13.5px/1 Barlow, sans-serif; cursor: pointer; transition: background-color .2s var(--ease); }
+.lang-sel:hover { background-color: var(--r1h); }
+.lang-sel:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* Barlow has no Devanagari: Hindi falls back to the system's Devanagari face */
+html[lang=hi] body { font-family: Barlow, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", system-ui, sans-serif; }
+html[lang=hi] :is(h1, h2, h3) { line-height: 1.3; }
