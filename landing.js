@@ -6,7 +6,7 @@
   const stored = get();
   // The offer is English first: French only when the visitor switched to it.
   const initial = ["en", "fr", "es", "hi"].includes(stored) ? stored : "en";
-  const ATTRS = ["alt", "content", "aria-label", "placeholder"]; // data-i18n-<attr>="key" sets that attribute
+  const ATTRS = ["alt", "content", "aria-label", "placeholder", "href"]; // data-i18n-<attr>="key" sets that attribute
   function apply(lang) {
     const t = table[lang];
     document.documentElement.lang = lang;
@@ -70,6 +70,8 @@
     const row = rows.find((x) => x.dataset.program === id);
     if (!row) return;
     program = id;
+    // The questionnaire after checkout pre-selects it (api/onboarding.py reads this cookie).
+    document.cookie = `hm_program=${id}; path=/; max-age=86400; SameSite=Lax; Secure`;
     // the grid is two columns: the chosen program's details show once, full width, under it
     const d = document.getElementById("pdetail");
     d.innerHTML = row.querySelector(".pmi").innerHTML; d.hidden = false;

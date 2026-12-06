@@ -949,3 +949,7 @@ html[lang=hi] body { font-family: Barlow, "Noto Sans Devanagari", "Kohinoor Deva
 html[lang=hi] :is(h1, h2, h3) { line-height: 1.3; }
 /* The monthly card has no crossed price: keep its price on the annual price's line. */
 .pay .opt:not(:has(.was)) .now { margin-top: 40px; }
+
+/* Footer base line: copyright, then the privacy policy link. */
+.f-base { display: flex; gap: 20px; flex-wrap: wrap; align-items: baseline; }
+.foot .f-base a:not(.home) { color: inherit; line-height: inherit; }
